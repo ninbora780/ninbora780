@@ -3,7 +3,7 @@
   <img src="./assets/header.svg" width="100%" alt="Hi there! I&apos;m Bora~. Full-stack developer from Phnom Penh, Cambodia. Second-year Software Development student at ISTAD. Building useful web applications." />
   <br /><img src="./assets/tagline.svg" width="100%" alt="A passionate Full-Stack Developer" />
   <br /><img src="./assets/tech-stack.svg" width="100%" alt="My tech stack" />
-  <br /><img src="./assets/contributions.svg" width="100%" alt="GitHub contribution activity for ninbora780: 83 contributions. A pixel cat chases and nibbles glowing activity squares." />
+  <br /><img src="./assets/contributions.svg" width="100%" alt="GitHub contribution activity for ninbora780: 84 contributions. A pixel cat chases and nibbles glowing activity squares." />
   <br /><img src="./assets/stats.svg" width="100%" alt="GitHub Stats and Most Used Languages" />
   <br /><img src="./assets/projects-heading.svg" width="100%" alt="Featured Projects" />
   <br /><img src="./assets/project-1.svg" width="32.6%" alt="Portfolio V1" />
