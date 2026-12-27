@@ -24,7 +24,7 @@ The initial calendar was seeded from GitHub's public profile calendar. Daily upd
 
 ## Contribution animation
 
-`scripts/render-contributions.mjs` generates the self-contained SVG from the saved daily counts. Blue and purple indicate increasing counts, and zero-count days remain dark. The pixel cat and its trail travel along the top row. Run `node --test scripts/render-contributions.test.mjs` after rendering to check the generated calendar.
+`scripts/render-contributions.mjs` generates the self-contained SVG from the saved daily counts. Blue and purple indicate increasing counts, and zero-count days remain dark. The pixel cat chases each active square, nibbles its glow, and leaves a trail. The original square remains faintly visible and all glows return when the chase resets. Run `node --test scripts/render-contributions.test.mjs` after rendering to check the generated calendar.
 
 GitHub renders the SVG through an image element. The animation uses CSS within the SVG and needs no JavaScript or external resources. GitHub's Markdown does not run scripts or page-level CSS, and image links must be placed in the README. Reduced-motion preferences disable the animation. Some clients may display a static image. The scheduled workflow runs on the default branch and may be delayed by GitHub.
 
