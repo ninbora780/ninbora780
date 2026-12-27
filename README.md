@@ -4,4 +4,13 @@
   <br /><img src="./assets/tagline.svg" width="100%" alt="A passionate Full-Stack Developer" />
   <br /><img src="./assets/tech-stack.svg" width="100%" alt="My tech stack" />
   <br /><img src="./assets/contributions.svg" width="100%" alt="GitHub contribution activity for ninbora780: 83 contributions. A pixel cat chases and nibbles glowing activity squares." />
+  <br /><img src="./assets/stats.svg" width="100%" alt="GitHub Stats and Most Used Languages" />
+  <br /><img src="./assets/projects-heading.svg" width="100%" alt="Featured Projects" />
+  <br /><img src="./assets/project-1.svg" width="32.6%" alt="Portfolio V1" />
+  <img src="./assets/project-2.svg" width="32.6%" alt="TinhLuk" />
+  <img src="./assets/project-3.svg" width="32.6%" alt="Ecommerce API" />
+  <br /><img src="./assets/connect-heading.svg" width="100%" alt="Connect with me" />
+  <br /><img src="./assets/email-button.svg" width="14.4%" alt="Email me (address pending)" />
+  <a href="https://github.com/ninbora780"><img src="./assets/github-button.svg" width="12.1%" alt="GitHub profile" /></a>
+  <img src="./assets/quote.svg" width="69.1%" alt="Keep learning, keep building." />
 </p>
