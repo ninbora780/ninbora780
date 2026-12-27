@@ -33,13 +33,75 @@ if ($ReferencePath) {
     } finally { $source.Dispose() }
 }
 
-$encoded = [Convert]::ToBase64String([System.IO.File]::ReadAllBytes($artPath))
+Add-Type -AssemblyName System.Drawing
+$original = [System.Drawing.Bitmap]::new($artPath)
+$background = [System.Drawing.Bitmap]::new($original)
+$spriteMarkup = ''
+$outlines = @(
+    '145,2 194,2 219,17 230,42 224,74 213,90 224,111 218,163 211,179 209,209 157,210 147,177 134,164 137,121 143,99 129,80 115,49 120,27',
+    '279,37 330,36 362,48 379,70 373,101 382,120 379,159 362,174 351,210 269,210 264,186 256,162 259,118 270,101 256,83 260,57',
+    '420,73 470,71 498,88 504,113 500,133 518,140 519,179 510,210 382,210 383,182 398,162 412,154 405,136 398,110 403,89',
+    '550,25 603,22 632,38 643,65 637,91 626,104 639,125 637,165 628,178 625,209 543,210 537,180 526,158 529,121 539,103 527,83 527,55'
+)
+try {
+    $backgroundGraphics = [System.Drawing.Graphics]::FromImage($background)
+    try {
+        $backgroundGraphics.CompositingMode = [System.Drawing.Drawing2D.CompositingMode]::SourceCopy
+        for ($i = 0; $i -lt $outlines.Count; $i++) {
+            $points = @($outlines[$i].Split(' ') | ForEach-Object {
+                $xy = $_.Split(',')
+                [System.Drawing.Point]::new([int]$xy[0], [int]$xy[1])
+            })
+            $shape = [System.Drawing.Drawing2D.GraphicsPath]::new()
+            $layer = [System.Drawing.Bitmap]::new(693, 213, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+            try {
+                $shape.AddPolygon([System.Drawing.Point[]]$points)
+                $graphics = [System.Drawing.Graphics]::FromImage($layer)
+                try {
+                    $graphics.SetClip($shape)
+                    $graphics.DrawImageUnscaled($original, 0, 0)
+                } finally { $graphics.Dispose() }
+                $backgroundGraphics.FillPath([System.Drawing.Brushes]::Transparent, $shape)
+                $bounds = [System.Drawing.Rectangle]::FromLTRB(
+                    [Math]::Max(0, [int]($shape.GetBounds().Left) - 2),
+                    [Math]::Max(0, [int]($shape.GetBounds().Top) - 2),
+                    [Math]::Min(693, [int]($shape.GetBounds().Right) + 2),
+                    [Math]::Min(213, [int]($shape.GetBounds().Bottom) + 2))
+                $crop = $layer.Clone($bounds, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+                try {
+                    $stream = [System.IO.MemoryStream]::new()
+                    try {
+                        $crop.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+                        $sprite = [Convert]::ToBase64String($stream.ToArray())
+                    } finally { $stream.Dispose() }
+                } finally { $crop.Dispose() }
+                $culture = [System.Globalization.CultureInfo]::InvariantCulture
+                $x = (621 + $bounds.X * 647 / 693).ToString('0.##', $culture)
+                $y = (10 + $bounds.Y * 199 / 213).ToString('0.##', $culture)
+                $width = ($bounds.Width * 647 / 693).ToString('0.##', $culture)
+                $height = ($bounds.Height * 199 / 213).ToString('0.##', $culture)
+                $delay = (-$i * 0.85).ToString('0.##', $culture)
+                $spriteMarkup += "<g class=`"character character-$i`" style=`"animation-delay:${delay}s`"><image x=`"$x`" y=`"$y`" width=`"$width`" height=`"$height`" xlink:href=`"data:image/png;base64,$sprite`"/></g>"
+            } finally { $shape.Dispose(); $layer.Dispose() }
+        }
+    } finally { $backgroundGraphics.Dispose() }
+    $stream = [System.IO.MemoryStream]::new()
+    try {
+        $background.Save($stream, [System.Drawing.Imaging.ImageFormat]::Png)
+        $encoded = [Convert]::ToBase64String($stream.ToArray())
+    } finally { $stream.Dispose() }
+} finally { $background.Dispose(); $original.Dispose() }
 $svg = @'
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="232" viewBox="0 0 1280 232" role="img" aria-labelledby="title description">
   <title id="title">Hi there! I'm Bora~</title>
   <desc id="description">Full-stack developer from Phnom Penh, Cambodia. Second-year Software Development student at ISTAD. Building useful web applications.</desc>
   <defs>
     <clipPath id="title-clip"><rect class="typing" x="62" y="21" width="330" height="49"/></clipPath>
+    <clipPath id="card-clip"><rect x="2" y="2" width="1276" height="228" rx="15"/></clipPath>
+    <radialGradient id="night-glow">
+      <stop stop-color="#7146df" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#4338ca" stop-opacity="0"/>
+    </radialGradient>
     <style>
       .copy { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
       .typing { animation: typing 2s steps(19, end) both; }
@@ -49,20 +111,34 @@ $svg = @'
       .steam { animation: steam 2.8s ease-in-out infinite; transform-origin: center; }
       .steam.two { animation-delay: -1.4s; }
       @keyframes steam { 0%, 100% { opacity: .35; transform: translateY(2px); } 50% { opacity: .95; transform: translateY(-3px); } }
-      .art { animation: float 5s ease-in-out infinite; }
-      @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+      .character { animation: character-bob 3.4s ease-in-out infinite; }
+      .character-1 { animation-duration: 3.9s; }
+      .character-2 { animation-duration: 3.1s; }
+      .character-3 { animation-duration: 4.2s; }
+      @keyframes character-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+      .night-glow { animation: drift 9s ease-in-out infinite alternate; }
+      @keyframes drift { from { transform: translateX(-35px); opacity: .55; } to { transform: translateX(35px); opacity: 1; } }
+      .dust { animation: dust 6s ease-in-out infinite; }
+      .dust.two { animation-delay: -3s; }
+      @keyframes dust { 0%, 100% { transform: translate(0, 2px); opacity: .3; } 50% { transform: translate(6px, -5px); opacity: .9; } }
       .star { animation: twinkle 3.4s ease-in-out infinite; }
       .star.two { animation-delay: -1.7s; }
       @keyframes twinkle { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) {
-        .typing, .wave, .steam, .art, .star { animation: none; }
+        .typing, .wave, .steam, .character, .night-glow, .dust, .star { animation: none; }
         .typing { width: 330px; }
       }
     </style>
   </defs>
   <rect x="1" y="1" width="1278" height="230" rx="16" fill="#0b0b18" stroke="#29243f" stroke-width="2"/>
-  <g class="art">
+  <g clip-path="url(#card-clip)" aria-hidden="true">
+    <ellipse class="night-glow" cx="1000" cy="172" rx="285" ry="84" fill="url(#night-glow)"/>
     <image x="621" y="10" width="647" height="199" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,__ART__"/>
+    __SPRITES__
+    <g fill="#a58aff">
+      <path class="dust" d="M703 61h3v3h-3zM758 112h2v2h-2zM1084 38h3v3h-3zM1245 100h2v2h-2z"/>
+      <path class="dust two" d="M670 132h2v2h-2zM866 28h3v3h-3zM1013 62h2v2h-2zM1190 119h3v3h-3z"/>
+    </g>
   </g>
   <g fill="#b18aff" class="star" aria-hidden="true"><path d="M608 36l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
   <g fill="#a78bfa" class="star two" aria-hidden="true"><path d="M1198 20l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z"/></g>
@@ -99,5 +175,5 @@ $svg = @'
   </g>
 </svg>
 '@
-$svg = $svg.Replace('__ART__', $encoded)
+$svg = $svg.Replace('__ART__', $encoded).Replace('__SPRITES__', $spriteMarkup)
 [System.IO.File]::WriteAllText((Join-Path $assets 'header.svg'), $svg, [System.Text.UTF8Encoding]::new($false))
