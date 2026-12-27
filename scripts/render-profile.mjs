@@ -6,7 +6,6 @@ import { renderContributions } from './render-contributions.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const assets = path.join(root, 'assets');
 const data = JSON.parse(await readFile(path.join(root, 'data/profile.json'), 'utf8'));
-const config = JSON.parse(await readFile(path.join(root, 'profile.config.json'), 'utf8'));
 await mkdir(assets, { recursive: true });
 
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
@@ -107,99 +106,13 @@ await save('tech-stack.svg', svg(1280, 151, 'My tech stack', stack));
 
 await save('contributions.svg', renderContributions(data.calendar, data.login));
 
-const statIcon = (name, x, y, color) => icon(name, x, y, 26, color);
-let stats = `${frame(0, 0, 745, 190)}${frame(760, 0, 520, 190)}${heading('bars', 'GitHub Stats', 27)}${icon('code', 779, 7, 25)}${text(820, 29, 'Most Used Languages', 20, '#d8ceff', 'font-weight="700"')}`;
-stats += `<circle cx="105" cy="74" r="26" fill="url(#accent)"/>${icon('github', 83, 52, 44, '#0b1322')}`;
-stats += text(105, 119, data.login, 18, '#e7e2ff', 'text-anchor="middle" font-weight="700"');
-stats += text(105, 140, data.calendar.total.toLocaleString('en-US'), 18, purple, 'text-anchor="middle" font-weight="700"');
-stats += text(105, 157, 'Contributions', 13, muted, 'text-anchor="middle"');
-for (const x of [207, 386, 565]) stats += `<path d="M${x} 48v106" stroke="#63528b" stroke-width="1.4"/>`;
-for (const [i, [kind, label, value, color]] of [
-  ['star', 'Total Stars', data.stars, '#f8c66d'], ['fork', 'Total Forks', data.forks, '#83bce0'], ['repo', 'Total Repos', data.publicRepos, '#83bce0'],
-].entries()) {
-  const center = 296 + i * 179;
-  stats += statIcon(kind, center - 13, 54, color) + text(center, 111, value.toLocaleString('en-US'), 23, '#ede9ff', 'text-anchor="middle" font-weight="700"') + text(center, 133, label, 15, muted, 'text-anchor="middle"');
-}
-const palette = ['#ed7628', '#2782f5', '#f3cf54', '#8b5cf6', '#26c6a5', '#e35b9d'];
-const totalBytes = data.languages.reduce((sum, item) => sum + item.bytes, 0);
-const langs = data.languages.slice(0, 3).map(item => ({ ...item }));
-const other = data.languages.slice(3).reduce((sum, item) => sum + item.bytes, 0);
-if (other) langs.push({ name: 'Other', bytes: other });
-if (totalBytes) {
-  const radius = 42, circ = 2 * Math.PI * radius;
-  stats += `<defs><mask id="reveal" maskUnits="userSpaceOnUse" x="808" y="56" width="110" height="110"><circle class="draw" cx="863" cy="111" r="${radius}" fill="none" stroke="white" stroke-width="24" stroke-dasharray="${circ}" style="--circ:${circ}" transform="rotate(-90 863 111)"/></mask></defs><g mask="url(#reveal)">`;
-  let offset = 0;
-  langs.forEach((item, i) => {
-    const length = item.bytes / totalBytes * circ;
-    stats += `<circle cx="863" cy="111" r="${radius}" fill="none" stroke="${palette[i]}" stroke-width="23" stroke-dasharray="${length} ${circ - length}" stroke-dashoffset="${-offset}" transform="rotate(-90 863 111)"/>`;
-    offset += length;
-  });
-  stats += '</g>';
-  langs.forEach((item, i) => {
-    const y = 77 + i * 25;
-    stats += `<rect x="948" y="${y - 11}" width="12" height="12" rx="3" fill="${palette[i]}"/>${text(970, y, item.name, 16)}${text(1244, y, `${(item.bytes / totalBytes * 100).toFixed(1)}%`, 16, muted, 'text-anchor="end"')}`;
-  });
-} else stats += text(790, 105, 'No public language data yet.', 17, muted);
-await save('stats.svg', svg(1280, 192, 'GitHub Stats and Most Used Languages', stats));
-await save('projects-heading.svg', svg(1280, 37, 'Featured Projects', heading('rocket', 'Featured Projects', 27)));
-
-function illustration(kind) {
-  const frame = '<rect x="0" y="0" width="128" height="82" rx="7" fill="#0a0b17" stroke="#373052"/>';
-  if (kind === 'market') return frame + '<rect x="4" y="5" width="120" height="72" rx="4" fill="#dcecff"/><path d="M4 9q0-4 5-4h110q5 0 5 4v9H4z" fill="#1675d1"/><path d="M10 12h30m37 0h37" stroke="#fff" stroke-width="2"/><rect x="10" y="23" width="108" height="15" rx="2" fill="#59a6eb"/><g fill="#9bc7ef"><rect x="10" y="44" width="32" height="20" rx="2"/><rect x="48" y="44" width="32" height="20" rx="2"/><rect x="86" y="44" width="32" height="20" rx="2"/></g><path d="M10 69h28m10 0h28m10 0h28" stroke="#6391be" stroke-width="2"/>';
-  if (kind === 'api') return frame + '<g font-family="monospace" font-size="5"><text x="8" y="15" fill="#e27aff">@RestController</text><text x="8" y="23" fill="#ad80ff">public class Api {</text><text x="15" y="32" fill="#7ed7f5">@GetMapping</text><text x="15" y="40" fill="#a7a1db">public Response get() {</text><text x="22" y="48" fill="#5bc4e6">return service.list();</text><text x="15" y="56" fill="#a7a1db">}</text><text x="8" y="64" fill="#ad80ff">}</text></g>';
-  return frame + '<defs><linearGradient id="red"><stop stop-color="#7f1230"/><stop offset="1" stop-color="#1b1021"/></linearGradient></defs><rect x="5" y="5" width="118" height="72" rx="4" fill="#160d19"/><path d="M5 13h118" stroke="#503044"/><circle cx="11" cy="9" r="1.5" fill="#e25270"/><path d="m25 23 16 3 11 14-7 21-16 7-12-18z" fill="url(#red)" stroke="#a52d4c"/><path d="m26 30 14 9-11 13 9 10m-20-16 22-7" fill="none" stroke="#f25576" stroke-width="1.5"/><path d="M59 29h49m-49 8h39m-39 9h49m-49 8h31" stroke="#704257" stroke-width="2"/><rect x="59" y="60" width="30" height="6" rx="3" fill="#8c2947"/>';
-}
-async function screenshotArt(project) {
-  if (!project.screenshot) return `<g transform="translate(12 15)">${illustration(project.art)}</g>`;
-  const full = path.resolve(root, project.screenshot);
-  const relative = path.relative(root, full);
-  if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Screenshot must be inside the repository');
-  const ext = path.extname(full).toLowerCase();
-  const mime = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp' }[ext];
-  if (!mime) throw new Error('Use a PNG, JPEG or WebP screenshot');
-  const encoded = (await readFile(full)).toString('base64');
-  return `<defs><clipPath id="shot"><rect x="12" y="15" width="128" height="82" rx="7"/></clipPath></defs><image x="12" y="15" width="128" height="82" preserveAspectRatio="xMidYMid slice" clip-path="url(#shot)" xlink:href="data:${mime};base64,${encoded}"/>`;
-}
-for (const [i, project] of config.projects.entries()) {
-  let body = frame(0, 0, 414, 112) + await screenshotArt(project);
-  body += text(151, 32, project.name + (project.url ? ' ↗' : ''), 17, '#e7e2ff', 'font-weight="700"');
-  body += text(151, 54, project.description, 13, muted);
-  let x = 151;
-  for (const tech of project.technologies) {
-    const w = Math.ceil(tech.length * 7.1 + 19);
-    body += `<rect x="${x}" y="70" width="${w}" height="23" rx="11" fill="#111829" stroke="#405778"/>${text(x + w / 2, 86, tech, 12, '#b8d6ff', 'text-anchor="middle" font-weight="600"')}`;
-    x += w + 7;
-  }
-  await save(`project-${i + 1}.svg`, svg(414, 112, `${project.name}${project.url ? '' : ' (link pending)'}`, body));
-}
-
-await save('connect-heading.svg', svg(1280, 37, 'Connect with me', heading('mail', 'Connect with me', 27)));
-function button(label, kind, width, enabled) {
-  const color = enabled ? '#dcd4ff' : '#aaa1c8';
-  return svg(width, 48, label, `${frame(0, 0, width, 48, 11)}${icon(kind, 19, 12, 24, color)}${text(53, 30, label, 16, color, 'font-weight="700"')}`);
-}
-await save('email-button.svg', button('Email me', 'mail', 185, Boolean(config.email)));
-await save('github-button.svg', button('GitHub', 'github', 155, true));
-await save('quote.svg', svg(885, 48, 'Keep learning, keep building.', `${line(10, 25, 235)}${text(442, 31, '“ Keep learning, keep building. ”', 22, '#ded5ff', 'text-anchor="middle" font-style="italic"')}${line(649, 25, 875)}`));
-
 function image(file, width, alt) { return `<img src="./assets/${file}" width="${width}" alt="${esc(alt)}" />`; }
-function link(url, img) { return url ? `<a href="${esc(url)}">${img}</a>` : img; }
-const projects = config.projects.map((p, i) => link(p.url, image(`project-${i + 1}.svg`, '32.6%', p.name))).join('\n  ');
-const email = link(config.email ? `mailto:${config.email}` : null, image('email-button.svg', '14.4%', config.email ? 'Email me' : 'Email me (address pending)'));
-const github = link(`https://github.com/${data.login}`, image('github-button.svg', '12.1%', 'GitHub profile'));
-const readme = `<!-- Generated by scripts/render-profile.mjs. Edit profile.config.json for links and screenshots. -->
+const readme = `<!-- Generated by scripts/render-profile.mjs. -->
 <p align="center">
   ${image('header.svg', '100%', "Hi there! I'm Bora~. Full-stack developer from Phnom Penh, Cambodia. Second-year Software Development student at ISTAD. Building useful web applications.")}
   <br />${image('tagline.svg', '100%', 'A passionate Full-Stack Developer')}
   <br />${image('tech-stack.svg', '100%', 'My tech stack')}
   <br />${image('contributions.svg', '100%', `GitHub contribution activity for ${data.login}: ${data.calendar.total} contributions. A pixel cat chases and nibbles glowing activity squares.`)}
-  <br />${image('stats.svg', '100%', 'GitHub Stats and Most Used Languages')}
-  <br />${image('projects-heading.svg', '100%', 'Featured Projects')}
-  <br />${projects}
-  <br />${image('connect-heading.svg', '100%', 'Connect with me')}
-  <br />${email}
-  ${github}
-  ${image('quote.svg', '69.1%', 'Keep learning, keep building.')}
 </p>
 `;
 await writeFile(path.join(root, 'README.md'), readme);
