@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="885" height="48" viewBox="0 0 885 48" role="img" aria-label="Keep learning, keep building."><title>Keep learning, keep building.</title><defs>
+  <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1280" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+  <linearGradient id="border" x2="1" y2="1"><stop stop-color="#59478e"/><stop offset="1" stop-color="#28587e"/></linearGradient>
+  <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+  .glow { animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { stroke-opacity: .7; } 50% { stroke-opacity: 1; } }
+  .badge { animation: fade .4s ease-out both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  .cell { animation: appear .3s ease-out both; }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .draw { stroke-dashoffset: 0; animation: draw 1.8s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: var(--circ); } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .glow, .badge, .cell, .draw { animation: none; } }
+</style><rect width="885" height="48" fill="#0b0b18"/><path d="M10 25H235" stroke="url(#line)" stroke-width="2" stroke-linecap="round"/><text x="442" y="31" font-size="22" fill="#ded5ff" text-anchor="middle" font-style="italic">“ Keep learning, keep building. ”</text><path d="M649 25H875" stroke="url(#line)" stroke-width="2" stroke-linecap="round"/></svg>

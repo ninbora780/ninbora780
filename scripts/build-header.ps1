@@ -91,7 +91,8 @@ $svg = @'
         <path d="M5 17l-4 7 8-4 3-6z" fill="#f59e0b"/><path d="M7 14C10 6 17 2 24 1c-1 8-5 15-13 18z" fill="#d9d9ef"/>
         <path d="M8 10l-5 3-1 5 7-3m6 3-3 6-5 1 3-7" fill="#ef546f"/><circle cx="17" cy="8" r="3" fill="#4c9bfa"/>
       </g>
-      <text x="76" y="108">Full-stack developer from Phnom Penh, Cambodia 🇰🇭</text>
+      <text x="76" y="108">Full-stack developer from Phnom Penh, Cambodia</text>
+      <g transform="translate(550 94)" aria-hidden="true"><rect width="22" height="14" rx="1" fill="#164a9a"/><path d="M0 3.5h22v7H0z" fill="#d32f48"/><path d="M7 9h8l-1-3h-2l-1-2-1 2H8z" fill="#fff"/></g>
       <text x="76" y="140">2nd-year Software Development student at ISTAD</text>
       <text x="76" y="172">Building useful web applications.</text>
     </g>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="414" height="112" viewBox="0 0 414 112" role="img" aria-label="TinhLuk (link pending)"><title>TinhLuk (link pending)</title><defs>
+  <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1280" y2="0"><stop stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+  <linearGradient id="border" x2="1" y2="1"><stop stop-color="#59478e"/><stop offset="1" stop-color="#28587e"/></linearGradient>
+  <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+</defs>
+<style>
+  text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; }
+  .glow { animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { stroke-opacity: .7; } 50% { stroke-opacity: 1; } }
+  .badge { animation: fade .4s ease-out both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  .cell { animation: appear .3s ease-out both; }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .draw { stroke-dashoffset: 0; animation: draw 1.8s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: var(--circ); } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .glow, .badge, .cell, .draw { animation: none; } }
+</style><rect width="414" height="112" fill="#0b0b18"/><rect class="glow" x="1" y="1" width="412" height="110" rx="13" fill="#0e101f" stroke="url(#border)" stroke-width="1.5"/><g transform="translate(12 15)"><rect x="0" y="0" width="128" height="82" rx="7" fill="#0a0b17" stroke="#373052"/><rect x="4" y="5" width="120" height="72" rx="4" fill="#dcecff"/><path d="M4 9q0-4 5-4h110q5 0 5 4v9H4z" fill="#1675d1"/><path d="M10 12h30m37 0h37" stroke="#fff" stroke-width="2"/><rect x="10" y="23" width="108" height="15" rx="2" fill="#59a6eb"/><g fill="#9bc7ef"><rect x="10" y="44" width="32" height="20" rx="2"/><rect x="48" y="44" width="32" height="20" rx="2"/><rect x="86" y="44" width="32" height="20" rx="2"/></g><path d="M10 69h28m10 0h28m10 0h28" stroke="#6391be" stroke-width="2"/></g><text x="151" y="32" font-size="17" fill="#e7e2ff" font-weight="700">TinhLuk</text><text x="151" y="54" font-size="13" fill="#c4b9e9" >Cambodian marketplace.</text><rect x="151" y="70" width="69" height="23" rx="11" fill="#111829" stroke="#405778"/><text x="185.5" y="86" font-size="12" fill="#b8d6ff" text-anchor="middle" font-weight="600">Next.js</text><rect x="227" y="70" width="105" height="23" rx="11" fill="#111829" stroke="#405778"/><text x="279.5" y="86" font-size="12" fill="#b8d6ff" text-anchor="middle" font-weight="600">Tailwind CSS</text></svg>

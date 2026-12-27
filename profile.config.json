@@ -1,0 +1,29 @@
+{
+  "email": null,
+  "projects": [
+    {
+      "name": "Portfolio V1",
+      "description": "My personal developer portfolio.",
+      "technologies": ["React", "Next.js"],
+      "url": null,
+      "screenshot": null,
+      "art": "portfolio"
+    },
+    {
+      "name": "TinhLuk",
+      "description": "Cambodian marketplace.",
+      "technologies": ["Next.js", "Tailwind CSS"],
+      "url": null,
+      "screenshot": null,
+      "art": "market"
+    },
+    {
+      "name": "Ecommerce API",
+      "description": "Backend API with Java & Spring Boot.",
+      "technologies": ["Java", "Spring Boot"],
+      "url": null,
+      "screenshot": null,
+      "art": "api"
+    }
+  ]
+}
