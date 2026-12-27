@@ -10,6 +10,8 @@ on:
       - 'profile.config.json'
       - 'scripts/update-profile.mjs'
       - 'scripts/render-profile.mjs'
+      - 'scripts/render-contributions.mjs'
+      - 'scripts/render-contributions.test.mjs'
 
 permissions:
   contents: write
@@ -28,6 +30,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.PROFILE_READ_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Render SVGs and README
         run: node scripts/render-profile.mjs
+      - name: Verify contribution animation
+        run: node --test scripts/render-contributions.test.mjs
       - name: Commit updated profile
         run: |
           git add data/profile.json assets README.md

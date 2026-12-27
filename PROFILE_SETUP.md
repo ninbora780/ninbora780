@@ -22,4 +22,10 @@ With Node.js 22 or newer, run `node scripts/render-profile.mjs` to regenerate th
 
 The initial calendar was seeded from GitHub's public profile calendar. Daily updates use the GitHub GraphQL contribution calendar. Repository counts, stars, forks, and language bytes come from the GitHub REST API. Counts cover public repositories owned by the account. Language shares use byte totals across non-fork public repositories, with smaller languages grouped as Other. The contribution total covers the calendar period returned by GitHub.
 
+## Contribution animation
+
+`scripts/render-contributions.mjs` generates the self-contained SVG from the saved daily counts. Blue and purple indicate increasing counts, and zero-count days remain dark. The pixel cat and its trail travel along the top row. Run `node --test scripts/render-contributions.test.mjs` after rendering to check the generated calendar.
+
+GitHub renders the SVG through an image element. The animation uses CSS within the SVG and needs no JavaScript or external resources. GitHub's Markdown does not run scripts or page-level CSS, and image links must be placed in the README. Reduced-motion preferences disable the animation. Some clients may display a static image. The scheduled workflow runs on the default branch and may be delayed by GitHub.
+
 The header artwork was cropped from the supplied reference. To rebuild the header SVG from the saved crop, run `./scripts/build-header.ps1` in PowerShell. The optional `-ReferencePath` argument recreates the crop from the original 1402 × 1122 reference image.
