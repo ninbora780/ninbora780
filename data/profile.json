@@ -1,13 +1,13 @@
 {
   "login": "ninbora780",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "publicRepos": 10,
   "stars": 1,
   "forks": 0,
   "languages": [
     {
       "name": "JavaScript",
-      "bytes": 96929
+      "bytes": 128703
     },
     {
       "name": "Java",
@@ -18,12 +18,12 @@
       "bytes": 32919
     },
     {
-      "name": "CSS",
-      "bytes": 6459
+      "name": "PowerShell",
+      "bytes": 11262
     },
     {
-      "name": "PowerShell",
-      "bytes": 6150
+      "name": "CSS",
+      "bytes": 6459
     },
     {
       "name": "HTML",
@@ -31,7 +31,7 @@
     }
   ],
   "calendar": {
-    "total": 86,
+    "total": 87,
     "days": [
       {
         "date": "2025-12-28",
@@ -1491,7 +1491,11 @@
       },
       {
         "date": "2026-12-27",
-        "count": 9
+        "count": 10
+      },
+      {
+        "date": "2026-12-28",
+        "count": 0
       }
     ],
     "source": "GitHub GraphQL contribution calendar"
